@@ -1035,7 +1035,7 @@ void write_floating_seconds(memory_buffer& buf, Duration duration,
       num_fractional_digits = 6;
   }
 
-  fmt::format_to(std::back_inserter(buf), FMT_STRING("{:.{}f}"),
+  fmt::format_to(std::back_inserter(buf), "{:.{}f}",  // FMT_STRING removed: dynamic width breaks consteval in AppleClang 21+
                  std::fmod(val * static_cast<rep>(Duration::period::num) /
                                static_cast<rep>(Duration::period::den),
                            static_cast<rep>(60)),
